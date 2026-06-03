@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CODECUP - Torneio Interclasses</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <h2>🏆 CODECUP Hub</h2>
+            <nav>
+                <button onclick="showSection('dashboard')">Visão Geral</button>
+                <button onclick="showSection('modalidades')">Modalidades</button>
+                <button onclick="showSection('equipes')">Equipes & Atletas</button>
+                <button onclick="showSection('sumulas')">Súmulas</button>
+                <button onclick="showSection('chaveamento')">Chaveamentos</button>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <section id="dashboard" class="active-section">
+                <h1>Visão Geral do Evento</h1>
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3>Total de Modalidades</h3>
+                        <p id="total-modalidades">0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Partidas Hoje</h3>
+                        <p>0</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="modalidades" style="display: none;">
+                <h1>Cadastrar Modalidade</h1>
+                <form id="form-modalidade">
+                    <input type="text" id="nome-modalidade" placeholder="Ex: League of Legends, Valorant, Futsal" required>
+                    <button type="submit" class="btn-primary">Salvar Modalidade</button>
+                </form>
+                <ul id="lista-modalidades" class="data-list"></ul>
+            </section>
+
+            <section id="equipes" style="display: none;">
+                <h1>Equipes & Atletas</h1>
+                <p>Módulo de cadastro em desenvolvimento...</p>
+            </section>
+
+            <section id="sumulas" style="display: none;">
+                <h1>Súmulas</h1>
+                <p>Módulo de súmulas em desenvolvimento...</p>
+            </section>
+
+            <section id="chaveamento" style="display: none;">
+                <h1>Geração de Tabelas</h1>
+                <div class="bracket-controls">
+                    <select id="select-formato">
+                        <option value="mata-mata">Mata-Mata (Eliminatórias)</option>
+                        <option value="pontos-corridos">Pontos Corridos</option>
+                        <option value="misto">Misto (Grupos + Mata-Mata)</option>
+                    </select>
+                    <button class="btn-secondary">Gerar Chaveamento</button>
+                </div>
+                
+                <div class="bracket-container">
+                    <div class="round">
+                        <div class="matchup">
+                            <div class="team"><span>Turma 3A</span> <input type="number" class="score" value="2"></div>
+                            <div class="team"><span>Turma 2B</span> <input type="number" class="score" value="1"></div>
+                        </div>
+                    </div>
+                    <div class="round center-round">
+                        <div class="matchup final">
+                            <div class="team"><span>Turma 3A</span></div>
+                            <div class="team"><span>A Definir</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script type="module" src="app.js"></script>
+</body>
+</html>
